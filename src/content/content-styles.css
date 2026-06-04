@@ -1,0 +1,168 @@
+/**
+ * File purpose:
+ * This stylesheet defines the injected page UI for the selection toolbar and
+ * result panel. Selectors are prefixed with `imt-` to reduce collisions with
+ * website styles and keep the extension surface predictable.
+ *
+ * Function/convention notes:
+ * - The root is fixed above normal page layers with a high z-index.
+ * - Toolbar and panel styles are compact because users are reading page content,
+ *   not entering a separate app.
+ * - Class names map directly to DOM factory functions in `content-script.js`.
+ * - Colors come from CSS variables computed by the content script after reading
+ *   the selected word's surrounding page theme.
+ */
+
+#imt-selection-root {
+  position: absolute;
+  z-index: 2147483647;
+  max-width: min(390px, calc(100vw - 24px));
+  color: var(--imt-text, #17202a);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#imt-selection-root[hidden] {
+  display: none;
+}
+
+.imt-toolbar,
+.imt-panel {
+  border: 1px solid var(--imt-border, rgba(20, 28, 38, 0.14));
+  border-radius: 8px;
+  background: var(--imt-panel, rgba(255, 255, 255, 0.96));
+  box-shadow: 0 16px 42px var(--imt-shadow, rgba(18, 27, 39, 0.24));
+  backdrop-filter: blur(14px) saturate(130%);
+}
+
+.imt-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 7px;
+}
+
+.imt-button,
+.imt-close {
+  border: 0;
+  border-radius: 6px;
+  background: var(--imt-button, rgba(18, 30, 46, 0.08));
+  color: var(--imt-text, #17202a);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-weight: 650;
+  min-height: 32px;
+  padding: 6px 9px;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.imt-button-icon {
+  align-items: center;
+  background: var(--imt-accent, #2563eb);
+  border-radius: 5px;
+  color: var(--imt-accent-text, #ffffff);
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 800;
+  height: 18px;
+  justify-content: center;
+  min-width: 18px;
+  padding: 0 4px;
+}
+
+.imt-button:hover,
+.imt-close:hover {
+  background: var(--imt-button-hover, rgba(37, 99, 235, 0.14));
+  transform: translateY(-1px);
+}
+
+.imt-button:focus-visible,
+.imt-close:focus-visible {
+  outline: 2px solid #2d7ff9;
+  outline-offset: 2px;
+}
+
+.imt-panel {
+  display: grid;
+  gap: 12px;
+  min-width: 282px;
+  padding: 14px;
+}
+
+.imt-result {
+  display: grid;
+  gap: 4px;
+}
+
+.imt-result h2,
+.imt-result p {
+  margin: 0;
+}
+
+.imt-result h2 {
+  color: var(--imt-text, #0f1720);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.imt-result p {
+  color: var(--imt-text, #263341);
+  font-size: 14px;
+}
+
+.imt-meaning-pager {
+  display: grid;
+  gap: 7px;
+}
+
+.imt-meaning-pager strong {
+  font-weight: 750;
+}
+
+.imt-meaning-counter {
+  justify-self: start;
+}
+
+.imt-secondary-button {
+  border: 1px solid var(--imt-border, rgba(20, 28, 38, 0.14));
+  border-radius: 6px;
+  background: transparent;
+  color: var(--imt-accent, #2563eb);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  justify-self: start;
+  min-height: 30px;
+  padding: 5px 8px;
+}
+
+.imt-secondary-button:hover {
+  background: var(--imt-button-hover, rgba(37, 99, 235, 0.14));
+}
+
+.imt-secondary-button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+
+.imt-secondary-button:disabled:hover {
+  background: transparent;
+}
+
+.imt-result-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.imt-result small {
+  color: var(--imt-muted, #687789);
+  font-size: 12px;
+}
+
+.imt-close {
+  justify-self: end;
+}

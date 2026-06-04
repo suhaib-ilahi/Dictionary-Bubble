@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Instant Meaning & Translate",
+  "description": "Select a word on any page to see a quick meaning, with optional translation actions from settings.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "109",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "file:///*"
+  ],
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*",
+    "https://translation.googleapis.com/*",
+    "https://api.dictionaryapi.dev/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/content-script.js"
+      ],
+      "css": [
+        "src/content/content-styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options/options.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/shared/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Instant Meaning & Translate",
+    "default_popup": "src/options/options.html"
+  }
+}

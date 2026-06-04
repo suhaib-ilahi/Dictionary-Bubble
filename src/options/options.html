@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  File purpose:
+  This page is the extension settings screen used as both the browser action
+  popup and the full options page. It lets users choose source/target language,
+  whether meaning appears instantly on selection, whether translation is
+  available beside meaning, and optionally stores a Google API key for fallback
+  translation after the free provider reaches its limit.
+
+  Function/convention notes:
+  - Form field ids match settings object keys where practical.
+  - The JavaScript module owns behavior while this file stays semantic and light.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Instant Meaning & Translate Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="settings-shell">
+      <header>
+        <h1>Instant Meaning & Translate</h1>
+        <p>Meaning is shown by default. Enable translation only when you need it.</p>
+      </header>
+
+      <form id="settings-form" class="settings-form">
+        <section class="pdf-tools" aria-label="PDF tools">
+          <button id="openPdfViewer" type="button">Open current PDF in viewer</button>
+          <p id="pdfStatus" class="status" role="status"></p>
+        </section>
+
+        <label class="field">
+          <span>Source language</span>
+          <select id="sourceLanguage" name="sourceLanguage"></select>
+        </label>
+
+        <label class="field">
+          <span>Target language</span>
+          <select id="targetLanguage" name="targetLanguage"></select>
+        </label>
+
+        <div class="toggle-row">
+          <label>
+            <input id="showMeaning" name="showMeaning" type="checkbox">
+            <span>Enable meaning</span>
+          </label>
+          <label>
+            <input id="autoShowMeaning" name="autoShowMeaning" type="checkbox">
+            <span>Show meaning instantly on selection</span>
+          </label>
+          <label>
+            <input id="showTranslation" name="showTranslation" type="checkbox">
+            <span>Enable translation</span>
+          </label>
+        </div>
+
+        <label id="instantActionField" class="field">
+          <span>On word selection</span>
+          <select id="instantSelectionAction" name="instantSelectionAction">
+            <option value="meaning">Show meaning only</option>
+            <option value="both">Show meaning and translation</option>
+          </select>
+        </label>
+
+        <details class="advanced-settings">
+          <summary>Optional Google fallback</summary>
+          <label class="field">
+            <span>Google Translation API key</span>
+            <input id="googleApiKey" name="googleApiKey" type="password" autocomplete="off" placeholder="Only needed after free limit">
+          </label>
+          <p>Leave this empty. If used, the key must have Cloud Translation API enabled, billing configured, and restrictions that allow this extension.</p>
+        </details>
+
+        <button type="submit">Save settings</button>
+        <p id="status" class="status" role="status"></p>
+      </form>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
